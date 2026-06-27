@@ -1,0 +1,15 @@
+pipeline {
+    agent any
+
+    parameters{
+        booleanParam(defaultValue: false, name: "myBoolean", description: "Enable service")
+    }
+
+    stages {
+        stage("Demo"){
+            steps{
+                echo "Parameter is set to : ${params.myBoolean}"
+            }
+        }
+    }
+}

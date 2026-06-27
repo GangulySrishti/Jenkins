@@ -14,13 +14,14 @@ To run Jenkins everytime :
 Links to useful information about pipeline syntax:
  1. https://www.jenkins.io/doc/book/pipeline/syntax/
  2. https://www.jenkins.io/doc/pipeline/steps/workflow-basic-steps/
+ 3. https://github.com/jenkinsci/pipeline-model-definition-plugin/wiki/Parametrized-pipelines
 
 ------------------------------------------------------------------------------------
 Ubuntu username/pwd: srish/srish
 
 ------------------------------------------------------------------------------------
 
-Jenkins syntax in a pipeline:
+Jenkins syntax in a pipeline:-
 - Agent: decides where the entire pipeline or a specific stage is going to be executed in the jenkins env. 
 Two types of agents - top level and stage level.
 Top level agent is for the entire pipeline. Stage level is stage specific. 
@@ -31,3 +32,27 @@ Top level agent is for the entire pipeline. Stage level is stage specific.
 - stage("<stage-name>"): each stage has a name and 'steps' inside it
 - steps: the actual actions inside the pipeline.
 - dir("<dir_name>"): suppose to build inside a dir, so you mention the name then build inside it.
+
+
+To run Jenkins inside Git project:-
+- Use Pipepline as 'Pipepline from SCM' and provide Git repo link and JenkinsFile path in order for Jenkins to understand which folder should it read the JenkinsFile from to carry out the steps in the pipeline.
+- Jenkins when used with Github inherently pulls the code in local machine and then follows the steps written in JenkinsFile.
+So we dont need to git clone separately.
+- When we do Build Niw the 1st time, it does the build. From the second time it checks for new changes in code, if not present then it does not do any build. Skips to the next steps.
+- Generally in Build Triggers section, 
+a. the most popular option is 'Build Periodically' to set up the build process once or twice a day.
+b. the other popular option is Poll SCM as it helps in polling changes in the Git repo and do the build and test itself without any manual intervention. The industry standard is 2 mins for polling. However it is a costly function.
+2 mins in cron job language is : 2 * * * * (take help from Crontab.guru)
+No need to do build now or anything. every 2 mins its going to scan the project and build if there is a change/new commit.
+
+Setting up a Multi-branch pipeline:-
+When we want to build multiple branches and chekc them for new commits we set up multi-branch pipelines in Poll SCM state so that new feature branches are also built and tested as the developer's working.
+
+Parameterized pipeline:-
+- parameters are used in scripts and they can be set to true or false (for boolean parameters) or user input can also be taken.
+parameters{
+	booleanParam(defaultValue: false, name: "boolParam", description: "Enable service")
+	string()
+}
+- Valid parameter types are : booleanParam, string, choice, file, text, password, run.
+- 

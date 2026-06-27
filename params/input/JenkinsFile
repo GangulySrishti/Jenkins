@@ -1,0 +1,15 @@
+pipeline {
+    agent any
+
+    parameters{
+        string(defaultValue: 'TEST', name: 'myEnv', description: 'Which env to deploy in?')
+    }
+
+    stages {
+        stage("Demo"){
+            steps{
+                echo "Parameter is set to : ${params.myEnv}"
+            }
+        }
+    }
+}
