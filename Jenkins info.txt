@@ -1,0 +1,33 @@
+Jenkins admin pwd:
+3547ee42fdde40a0b7e4b7d9626b7253
+
+Jenkins link: localhost:8080
+
+Admin username/pwd to login to Jenkins:
+username/pwd: admin/admin
+
+To run Jenkins everytime :
+1. Run Docker Desktop and check localhost:8080 for jenkins deployment.
+2. Execute docker run -p 8080:8080 -p 50000:50000 --restart=on-failure -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts-jdk21 the first time.
+3. One time activity: install maven inside docker container to be able to build java app (apt-get install maven)
+
+Links to useful information about pipeline syntax:
+ 1. https://www.jenkins.io/doc/book/pipeline/syntax/
+ 2. https://www.jenkins.io/doc/pipeline/steps/workflow-basic-steps/
+
+------------------------------------------------------------------------------------
+Ubuntu username/pwd: srish/srish
+
+------------------------------------------------------------------------------------
+
+Jenkins syntax in a pipeline:
+- Agent: decides where the entire pipeline or a specific stage is going to be executed in the jenkins env. 
+Two types of agents - top level and stage level.
+Top level agent is for the entire pipeline. Stage level is stage specific. 
+- agent any: any is to allocate any agent within the env.
+- agent none: no global agent will be allocated, only stage specific agents will be maintained.
+- agent <label>: only the agentt with that specific label will be used to execute.
+- stages: the stages block holds all the stages under it
+- stage("<stage-name>"): each stage has a name and 'steps' inside it
+- steps: the actual actions inside the pipeline.
+- dir("<dir_name>"): suppose to build inside a dir, so you mention the name then build inside it.
