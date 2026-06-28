@@ -1,0 +1,20 @@
+pipeline {
+    agent any
+
+    environment{
+        def str = "Hello World"
+        def num = 10
+        def bool = true
+    }
+
+    stages{
+        stage("Demo"){
+            steps{
+                echo "${env.JENKINS_URL}"
+                echo "str is ${str}\n"
+                echo "num is ${num}\n"
+                echo "bool is ${bool}"
+            }
+        }
+    }
+}

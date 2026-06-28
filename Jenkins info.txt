@@ -15,6 +15,7 @@ Links to useful information about pipeline syntax:
  1. https://www.jenkins.io/doc/book/pipeline/syntax/
  2. https://www.jenkins.io/doc/pipeline/steps/workflow-basic-steps/
  3. https://github.com/jenkinsci/pipeline-model-definition-plugin/wiki/Parametrized-pipelines
+ 4. https://www.jenkins.io/doc/book/pipeline/jenkinsfile/#using-environment-variables
 
 ------------------------------------------------------------------------------------
 Ubuntu username/pwd: srish/srish
@@ -55,4 +56,36 @@ parameters{
 	string()
 }
 - Valid parameter types are : booleanParam, string, choice, file, text, password, run.
-- 
+- booleanParam is for flags, string for string input from user, text for multi-line input from user, choice for multiple choices(dropdown) to user to standardize inputs etc.
+
+Variables :-
+- global and local variables exists
+pipeline {
+    agent any
+    environment { 
+        CC = 'clang' --global
+    }
+    stages {
+        stage('Example') {
+            environment { 
+                DEBUG_FLAGS = '-g' --local
+            }
+            steps {
+                sh 'printenv'
+            }
+        }
+    }
+}
+- env.BUILD_NUMBER, env.JENKINS_URL etc are all jenkins specific environment variables.
+
+Functions :-
+- Functions are defined outside of pipeline scope. This is with respect to environment variables too.
+def infoPrint(String name, int number){
+    echo "My name is ${name}. \n My number is ${number}."
+}
+
+Job from a Job :-
+- use keyword 'build <pipelineName>' to trigger a job from inside another one.
+
+Pass parameters from inside one job to another :-
+- use keyword 'build job: <jobName>, parameters: [[$class:'booleanParameterValue',name:'<paramName_in_otherJob>',value:'<value>']]

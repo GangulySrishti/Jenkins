@@ -1,0 +1,15 @@
+pipeline{
+    agent any
+
+    stages{
+        stage("Demo"){
+            steps{
+                infoPrint("Srishti",9038)
+            }
+        }
+    }
+}
+
+def infoPrint(String name, int number){
+    echo "My name is ${name}. \n My number is ${number}."
+}

@@ -1,0 +1,24 @@
+pipeline{
+    agent any
+    parameters{
+        string(defaultValue:"Deployment", description:"What will be the deployment name?", name:"nameDeployment")
+        choice(choices:["EU-WEST-2A","EU-WEST-2B","EU-WEST-2C"], name:"dropdown")
+        booleanParam(defaultValue:false, name:"confirmButton", description:"Confirm Deployment?")
+    }
+    stages{
+        stage("PRINT"){
+            steps{
+                echo "Name of deployment is ${params.nameDeployment}"
+                echo "Choice of deployment environment is ${params.dropdown}"
+                script{
+                    if(params.confirmButton == true){
+                        currentBuild.result = "SUCCESS"
+                        return
+                    }else{
+                        echo "Confirm button is set to ${params.confirmButton}"
+                    }
+                }
+            }
+        }
+    }
+}
